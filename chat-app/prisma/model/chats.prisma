@@ -1,0 +1,10 @@
+model Chat {
+    id String @id @default(uuid())
+    content Json
+    sender   User @relation("SentMessages", fields: [senderId], references: [id])
+    senderId String
+    receiver User @relation("ReceivedMessages", fields: [receiverId], references: [id])
+    receiverId String
+    isDeleted Boolean @default(false)
+    createdAt DateTime @default(now())
+}
